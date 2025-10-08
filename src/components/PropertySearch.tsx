@@ -84,32 +84,32 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
   }, [searchTerm, selectedLocation, selectedType, priceRange, selectedAmenities, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl text-gray-900 mb-4">Find Student Accommodation</h1>
-        <p className="text-gray-600">
+    <div className="container-responsive py-6 sm:py-8">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="heading-responsive-md text-gray-900 mb-3 sm:mb-4 font-bold">Find Student Accommodation</h1>
+        <p className="text-sm sm:text-base text-gray-600">
           Search through thousands of verified properties across Nigeria
         </p>
       </div>
 
       {/* Search and Filter Bar */}
-      <div className="bg-white rounded-lg shadow-sm border p-4 sm:p-6 mb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="sm:col-span-2 lg:col-span-2">
+      <div className="bg-white rounded-lg shadow-sm border card-responsive mb-6 sm:mb-8">
+        <div className="form-responsive">
+          <div className="full-width">
             <div className="relative">
-              <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-gray-400" />
               <Input
                 placeholder="Search by property name or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                className="pl-9 sm:pl-10 h-11 sm:h-12 text-sm sm:text-base"
               />
             </div>
           </div>
-          
-          <div className="sm:col-span-1">
+
+          <div>
             <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-              <SelectTrigger>
+              <SelectTrigger className="h-11 sm:h-12 text-sm sm:text-base">
                 <SelectValue placeholder="Location" />
               </SelectTrigger>
               <SelectContent>
@@ -121,9 +121,9 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
             </Select>
           </div>
 
-          <div className="sm:col-span-1">
+          <div>
             <Select value={selectedType} onValueChange={setSelectedType}>
-              <SelectTrigger>
+              <SelectTrigger className="h-11 sm:h-12 text-sm sm:text-base">
                 <SelectValue placeholder="Property Type" />
               </SelectTrigger>
               <SelectContent>
@@ -137,11 +137,11 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
             </Select>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div>
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center w-full"
+              className="flex items-center justify-center w-full h-11 sm:h-12 touch-target text-sm sm:text-base"
             >
               <Filter className="h-4 w-4 mr-2" />
               Filters
@@ -151,9 +151,9 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
 
         {/* Advanced Filters */}
         {showFilters && (
-          <div className="mt-6 pt-6 border-t space-y-6">
+          <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t space-y-4 sm:space-y-6">
             <div>
-              <label className="block text-sm text-gray-700 mb-3">
+              <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-3">
                 Price Range: ₦{priceRange[0].toLocaleString()} - ₦{priceRange[1].toLocaleString()}
               </label>
               <Slider
@@ -162,20 +162,20 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
                 max={500000}
                 min={0}
                 step={10000}
-                className="w-full"
+                className="w-full touch-target"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-gray-700 mb-3">Amenities</label>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-3">Amenities</label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {amenities.map(amenity => (
-                  <div key={amenity} className="flex items-center space-x-2">
+                  <div key={amenity} className="flex items-center space-x-2 touch-target">
                     <Checkbox
                       checked={selectedAmenities.includes(amenity)}
                       onCheckedChange={(checked) => handleAmenityChange(amenity, checked as boolean)}
                     />
-                    <label className="text-sm text-gray-700 capitalize">
+                    <label className="text-xs sm:text-sm text-gray-700 capitalize cursor-pointer">
                       {amenity}
                     </label>
                   </div>
@@ -187,12 +187,12 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
       </div>
 
       {/* Results Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <p className="text-gray-600 text-sm sm:text-base">
-          Showing {filteredProperties.length} properties
+      <div className="responsive-flex justify-between items-start sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+        <p className="text-gray-600 text-xs sm:text-sm font-medium">
+          Showing {filteredProperties.length} {filteredProperties.length === 1 ? 'property' : 'properties'}
         </p>
         <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-full sm:w-48">
+          <SelectTrigger className="w-full sm:w-48 h-10 sm:h-11 text-sm">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -206,16 +206,18 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
       </div>
 
       {/* Property Results */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {filteredProperties.map((property) => (
-          <Card key={property.id} className="group cursor-pointer hover:shadow-lg transition-shadow">
-            <div className="lg:flex">
-              <div className="relative lg:w-48 lg:flex-shrink-0">
-                <ImageWithFallback
-                  src={property.images[0]}
-                  alt={property.title}
-                  className="w-full h-48 lg:h-full object-cover lg:rounded-l-lg"
-                />
+          <Card key={property.id} className="group cursor-pointer hover:shadow-xl transition-all duration-300 overflow-hidden">
+            <div className="sm:flex">
+              <div className="relative sm:w-40 lg:w-48 sm:flex-shrink-0">
+                <div className="aspect-ratio-box sm:aspect-auto sm:h-full" style={{paddingBottom: '60%'}}>
+                  <ImageWithFallback
+                    src={property.images[0]}
+                    alt={property.title}
+                    className="sm:rounded-l-lg"
+                  />
+                </div>
                 {property.isBoostingActive && (
                   <Badge className="absolute top-2 right-2 bg-yellow-500 text-white">
                     <TrendingUp className="h-3 w-3 mr-1" />
@@ -229,75 +231,77 @@ export function PropertySearch({ onPropertySelect }: PropertySearchProps) {
                   </Badge>
                 </div>
               </div>
-              
-              <CardContent className="p-4 sm:p-6 flex-1">
-                <h3 className="text-lg text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+
+              <CardContent className="p-3 sm:p-4 lg:p-5 flex-1">
+                <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
                   {property.title}
                 </h3>
-                
+
                 <div className="flex items-center text-gray-600 mb-2">
-                  <MapPin className="h-4 w-4 mr-1" />
-                  <span className="text-sm">{property.location}</span>
+                  <MapPin className="h-3 w-3 sm:h-4 sm:w-4 mr-1 flex-shrink-0" />
+                  <span className="text-xs sm:text-sm line-clamp-1">{property.location}</span>
                 </div>
 
-                <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                <p className="text-gray-600 text-xs sm:text-sm mb-2 sm:mb-3 line-clamp-2 hidden sm:block">
                   {property.description}
                 </p>
 
-                <div className="flex items-center space-x-4 mb-3">
+                <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-3">
                   <div className="flex items-center">
-                    <Star className="h-4 w-4 text-yellow-400 mr-1" />
-                    <span className="text-sm text-gray-600">
-                      {property.safetyRating} ({property.reviews} reviews)
+                    <Star className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-400 mr-1" />
+                    <span className="text-xs sm:text-sm text-gray-600">
+                      {property.safetyRating} ({property.reviews})
                     </span>
                   </div>
                   {property.landlord.verified && (
-                    <Badge variant="outline" className="text-green-600 border-green-600">
+                    <Badge variant="outline" className="text-green-600 border-green-600 text-xs">
                       <Shield className="h-3 w-3 mr-1" />
                       Verified
                     </Badge>
                   )}
                 </div>
 
-                <div className="flex items-center space-x-2 mb-4">
-                  {property.amenities.slice(0, 4).map(amenity => (
+                <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-3 sm:mb-4">
+                  {property.amenities.slice(0, 3).map(amenity => (
                     <Badge key={amenity} variant="secondary" className="text-xs capitalize">
                       {amenity}
                     </Badge>
                   ))}
-                  {property.amenities.length > 4 && (
+                  {property.amenities.length > 3 && (
                     <span className="text-xs text-gray-500">
-                      +{property.amenities.length - 4} more
+                      +{property.amenities.length - 3}
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xl text-gray-900">
+                    <span className="text-lg sm:text-xl font-bold text-gray-900">
                       ₦{property.price.toLocaleString()}/year
                     </span>
                   </div>
-                  
-                  <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-2">
-                    <Button 
+
+                  <div className="mobile-stack sm:flex sm:flex-row sm:items-center sm:space-x-2">
+                    <Button
                       onClick={() => onPropertySelect(property)}
                       variant="outline"
-                      className="w-full sm:flex-1"
+                      className="mobile-full-width sm:flex-1 touch-target text-xs sm:text-sm"
+                      size="sm"
                     >
                       View Details
                     </Button>
-                    <Button 
+                    <Button
                       onClick={() => handleQuickContact(
-                        property.landlord.name, 
-                        property.landlord.phone, 
+                        property.landlord.name,
+                        property.landlord.phone,
                         property.title
                       )}
-                      className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20B358] text-white px-3"
+                      className="mobile-full-width sm:w-auto bg-[#25D366] hover:bg-[#20B358] text-white px-3 touch-target text-xs sm:text-sm"
                       title="Quick WhatsApp contact"
+                      size="sm"
                     >
-                      <MessageCircle className="h-4 w-4 sm:mr-0 mr-2" />
-                      <span className="sm:hidden">WhatsApp</span>
+                      <MessageCircle className="h-3 w-3 sm:h-4 sm:w-4 mr-2" />
+                      <span>WhatsApp</span>
                     </Button>
                   </div>
                 </div>

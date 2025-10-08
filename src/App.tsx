@@ -208,30 +208,30 @@ function App() {
     <div className="min-h-screen bg-gray-50">
       {/* Navigation Header */}
       <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+        <div className="container-responsive">
+          <div className="flex justify-between items-center h-14 sm:h-16">
             {/* Logo Section */}
             <div className="flex items-center">
-              <button 
+              <button
                 onClick={() => setCurrentPage('home')}
-                className="flex items-center space-x-3 group"
+                className="flex items-center space-x-2 sm:space-x-3 group touch-target"
               >
-                <div className="bg-blue-600 p-2 rounded-lg group-hover:bg-blue-700 transition-colors">
-                  <Building className="h-5 w-5 text-white" />
+                <div className="bg-blue-600 p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition-colors">
+                  <Building className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                 </div>
-                <span className="text-xl text-gray-900 font-semibold">DormDash</span>
+                <span className="text-lg sm:text-xl text-gray-900 font-semibold">DormDash</span>
               </button>
             </div>
 
             {/* Center Navigation */}
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden md:flex items-center space-x-4 lg:space-x-8">
               {navigation.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => setCurrentPage(item.id)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    currentPage === item.id 
-                      ? 'text-blue-600 bg-blue-50' 
+                  className={`px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 touch-target ${
+                    currentPage === item.id
+                      ? 'text-blue-600 bg-blue-50'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                   }`}
                 >
@@ -241,13 +241,13 @@ function App() {
             </nav>
 
             {/* Right Section */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               {user ? (
                 <>
                   {/* Role Switcher - For demo purposes */}
                   <div className="hidden lg:block">
                     <Select value={user.role} onValueChange={handleUserRoleChange}>
-                      <SelectTrigger className="w-28 text-xs border-gray-200">
+                      <SelectTrigger className="w-24 lg:w-28 text-xs border-gray-200">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -263,10 +263,10 @@ function App() {
                   {(user.role === 'landlord' || user.role === 'agent' || user.role === 'admin') && (
                     <Button
                       onClick={() => setCurrentPage(
-                        user.role === 'landlord' ? 'landlord-dashboard' : 
+                        user.role === 'landlord' ? 'landlord-dashboard' :
                         user.role === 'agent' ? 'agent-dashboard' : 'admin-dashboard'
                       )}
-                      className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium"
+                      className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white px-3 lg:px-4 py-2 rounded-lg font-medium text-sm touch-target"
                     >
                       Dashboard
                     </Button>
@@ -311,7 +311,7 @@ function App() {
               ) : (
                 <Button
                   onClick={() => setCurrentPage('auth')}
-                  className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium"
+                  className="hidden md:flex bg-blue-600 hover:bg-blue-700 text-white px-4 lg:px-6 py-2 rounded-lg font-medium text-sm touch-target"
                 >
                   Login
                 </Button>
@@ -320,9 +320,10 @@ function App() {
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors touch-target"
+                aria-label="Toggle menu"
               >
-                {isMenuOpen ? <X className="h-6 w-6 text-gray-600" /> : <Menu className="h-6 w-6 text-gray-600" />}
+                {isMenuOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6 text-gray-600" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6 text-gray-600" />}
               </button>
             </div>
           </div>
@@ -331,7 +332,7 @@ function App() {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden border-t bg-white shadow-lg">
-            <div className="px-4 pt-2 pb-3 space-y-1">
+            <div className="px-4 pt-2 pb-3 space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {navigation.map((item) => (
                 <button
                   key={item.id}
@@ -339,9 +340,9 @@ function App() {
                     setCurrentPage(item.id);
                     setIsMenuOpen(false);
                   }}
-                  className={`block px-4 py-3 text-base w-full text-left rounded-lg transition-all ${
-                    currentPage === item.id 
-                      ? 'text-blue-600 bg-blue-50 font-medium' 
+                  className={`block px-4 py-3 text-base w-full text-left rounded-lg transition-all touch-target ${
+                    currentPage === item.id
+                      ? 'text-blue-600 bg-blue-50 font-medium'
                       : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
@@ -427,44 +428,44 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <Building className="h-6 w-6 text-blue-400" />
-                <span className="text-lg">DormDash</span>
+      <footer className="bg-gray-900 text-white mt-12 sm:mt-16">
+        <div className="container-responsive py-8 sm:py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <div className="flex items-center space-x-2 mb-3 sm:mb-4">
+                <Building className="h-5 w-5 sm:h-6 sm:w-6 text-blue-400" />
+                <span className="text-base sm:text-lg font-semibold">DormDash</span>
               </div>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-xs sm:text-sm">
                 Connecting Nigerian students with verified accommodation nationwide.
               </p>
             </div>
             <div>
-              <h3 className="text-sm uppercase tracking-wider mb-4">For Students</h3>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white">Find Accommodation</a></li>
-                <li><a href="#" className="hover:text-white">Safety Ratings</a></li>
-                <li><a href="#" className="hover:text-white">Reviews</a></li>
+              <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider mb-3 sm:mb-4">For Students</h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Find Accommodation</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Safety Ratings</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Reviews</a></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-sm uppercase tracking-wider mb-4">For Landlords</h3>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white">List Property</a></li>
-                <li><a href="#" className="hover:text-white">Boosting Services</a></li>
-                <li><a href="#" className="hover:text-white">Dashboard</a></li>
+              <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider mb-3 sm:mb-4">For Landlords</h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">List Property</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Boosting Services</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Dashboard</a></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-sm uppercase tracking-wider mb-4">Support</h3>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white">Contact Us</a></li>
-                <li><a href="#" className="hover:text-white">Help Center</a></li>
-                <li><a href="#" className="hover:text-white">Terms of Service</a></li>
+              <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider mb-3 sm:mb-4">Support</h3>
+              <ul className="space-y-2 text-xs sm:text-sm text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Contact Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Help Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors touch-target block py-1">Terms of Service</a></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+          <div className="border-t border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-xs sm:text-sm text-gray-400">
             <p>&copy; 2024 DormDash. All rights reserved.</p>
           </div>
         </div>

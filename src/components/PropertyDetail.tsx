@@ -56,48 +56,48 @@ export function PropertyDetail({ property, onBack }: PropertyDetailProps) {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div className="container-responsive py-4 sm:py-6 lg:py-8">
       {/* Back Button */}
       <Button
         variant="ghost"
         onClick={onBack}
-        className="mb-4 sm:mb-6 text-gray-600 hover:text-gray-900"
+        className="mb-4 sm:mb-6 text-gray-600 hover:text-gray-900 touch-target text-sm sm:text-base"
       >
         <ArrowLeft className="h-4 w-4 mr-2" />
         Back to Search
       </Button>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {/* Main Content */}
-        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
+        <div className="lg:col-span-2 space-y-3 sm:space-y-4 lg:space-y-6">
           {/* Property Images */}
-          <div className="space-y-4">
-            <div className="relative">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="relative aspect-ratio-box" style={{paddingBottom: '56.25%'}}>
               <ImageWithFallback
                 src={property.images[0]}
                 alt={property.title}
-                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg"
+                className="rounded-lg"
               />
-              <div className="absolute top-4 right-4 flex space-x-2">
+              <div className="absolute top-2 sm:top-4 right-2 sm:right-4 flex gap-2">
                 <Button
                   size="sm"
                   variant="secondary"
                   onClick={() => setIsFavorited(!isFavorited)}
-                  className="bg-white/90 hover:bg-white"
+                  className="bg-white/90 hover:bg-white p-2 touch-target"
                 >
                   <Heart className={`h-4 w-4 ${isFavorited ? 'fill-red-500 text-red-500' : ''}`} />
                 </Button>
                 <Button
                   size="sm"
                   variant="secondary"
-                  className="bg-white/90 hover:bg-white"
+                  className="bg-white/90 hover:bg-white p-2 touch-target"
                 >
                   <Share2 className="h-4 w-4" />
                 </Button>
               </div>
               {property.isBoostingActive && (
-                <Badge className="absolute top-4 left-4 bg-yellow-500 text-white">
-                  {property.boostType === 'elite' ? 'Elite' : 
+                <Badge className="absolute top-2 sm:top-4 left-2 sm:left-4 bg-yellow-500 text-white text-xs sm:text-sm">
+                  {property.boostType === 'elite' ? 'Elite' :
                    property.boostType === 'premium' ? 'Premium' : 'Basic'} Boost
                 </Badge>
               )}
@@ -106,48 +106,49 @@ export function PropertyDetail({ property, onBack }: PropertyDetailProps) {
 
           {/* Property Info */}
           <div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 sm:mb-4 gap-3 sm:gap-4">
               <div className="flex-1">
-                <h1 className="text-xl sm:text-2xl text-gray-900 mb-2">{property.title}</h1>
+                <h1 className="heading-responsive-md text-gray-900 mb-2 font-bold">{property.title}</h1>
                 <div className="flex items-center text-gray-600">
-                  <MapPin className="h-4 w-4 mr-1" />
+                  <MapPin className="h-4 w-4 mr-1 flex-shrink-0" />
                   <span className="text-sm sm:text-base">{property.location}</span>
                 </div>
               </div>
               <div className="sm:text-right">
-                <div className="text-xl sm:text-2xl text-gray-900 mb-1">
+                <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-1">
                   ₦{property.price.toLocaleString()}/year
                 </div>
                 <div className="flex items-center">
                   <Star className="h-4 w-4 text-yellow-400 mr-1" />
-                  <span className="text-sm text-gray-600">
+                  <span className="text-xs sm:text-sm text-gray-600">
                     {property.safetyRating} ({property.reviews} reviews)
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center space-x-4 mb-6">
-              <Badge variant="secondary" className="capitalize">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+              <Badge variant="secondary" className="capitalize text-xs sm:text-sm">
                 {property.type}
               </Badge>
               {property.landlord.verified && (
-                <Badge variant="outline" className="text-green-600 border-green-600">
+                <Badge variant="outline" className="text-green-600 border-green-600 text-xs sm:text-sm">
                   <Shield className="h-3 w-3 mr-1" />
                   Verified Property
                 </Badge>
               )}
             </div>
 
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
               {property.description}
             </p>
           </div>
 
           {/* Amenities */}
           <div>
-            <h3 className="text-lg text-gray-900 mb-4">Amenities</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <h3 className="heading-responsive-sm text-gray-900 mb-3 sm:mb-4 font-semibold">Amenities</h3>
+            <div className="responsive-grid" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))'}}>
+
               {property.amenities.map((amenity) => {
                 const IconComponent = amenityIcons[amenity] || Settings;
                 return (
